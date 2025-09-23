@@ -26,7 +26,6 @@ export const useProductStore = create<ProductList>()((set, get) => ({
       }
 
       const products = await res.json();
-      console.log(products)
 
       set({ allProducts: products });
     } catch (error) {
@@ -39,16 +38,14 @@ export const useProductStore = create<ProductList>()((set, get) => ({
 
   getSingleProduct: async (id) => {
     set({ loading: true });
-  try {
-    const res = await fetch(`https://fakestoreapi.com/products/${id}`);
-    const product = await res.json();
-    set({ singleProduct: product });
-  } catch (error) {
-    console.error("Failed to fetch single product", error);
-  } finally {
-    set({ loading: false });
-  }
-
-
+    try {
+      const res = await fetch(`https://fakestoreapi.com/products/${id}`);
+      const product = await res.json();
+      set({ singleProduct: product });
+    } catch (error) {
+      console.error("Failed to fetch single product", error);
+    } finally {
+      set({ loading: false });
+    }
   },
 }));

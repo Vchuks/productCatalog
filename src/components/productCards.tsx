@@ -3,14 +3,16 @@
 import { Product, useCartStore } from "@/stores/cart.store";
 import { Check, Plus, Star } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
+import { useState } from "react";
 
 interface ProductCardsType {
   products: Product[];
 }
 
 const ProductCards = ({ products }: ProductCardsType) => {
-  const { addToCart } = useCartStore();
-  // const [isAdded, setIsAdded] = useState()
+  const { addToCart, items } = useCartStore();
+  const [isAdded, setIsAdded] = useState<boolean>(false);
 
   const handleAddToCart = (product: Product) => {
     addToCart(product);
@@ -26,20 +28,21 @@ const ProductCards = ({ products }: ProductCardsType) => {
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
       {products.map((product) => {
-        // const isAdded = addedItems.has(product.id);
         const src = product.image;
         return (
           <div key={product.id} className="card overflow-hidden group">
-            <div className="relative aspect-square overflow-hidden bg-gray-100">
-              <Image
-                loader={() => src}
-                src={src}
-                alt={product.title}
-                fill
-                className="object-contain group-hover:scale-105 transition-transform duration-300 p-4"
-                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 25vw"
-              />
-            </div>
+            <Link href={`/products/${product.id}`}>
+              <div className="relative aspect-square overflow-hidden bg-gray-100">
+                <Image
+                  loader={() => src}
+                  src={src}
+                  alt={product.title}
+                  fill
+                  className="object-contain group-hover:scale-105 transition-transform duration-300 p-4"
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 25vw"
+                />
+              </div>
+            </Link>
 
             <div className="p-4">
               <div className="mb-2">
@@ -72,8 +75,11 @@ const ProductCards = ({ products }: ProductCardsType) => {
 
                 <button
                   onClick={() => handleAddToCart(product)}
-                  //   disabled={isAdded}
-                  className={`flex items-center justify-center px-4 py-2 rounded-lg font-medium transition-all duration-200 text-sm cursor-pointer`}
+                  className={`flex items-center justify-center px-4 py-2 rounded-lg font-medium transition-all duration-200 text-sm ${
+                    isAdded
+                      ? "cursor-not-allowed"
+                      : "bg-green-100 text-green-700 cursor-pointer"
+                  } `}
                 >
                   <Plus className="h-4 w-4 mr-1" />
                   Add to Cart

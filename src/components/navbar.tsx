@@ -1,12 +1,12 @@
 'use client'
 
 import Link from 'next/link'
-// import { useCartStore } from '@/store/cartStore'
 import { ShoppingCart, Home, Package } from 'lucide-react'
+import { useCartStore } from '@/stores/cart.store'
 
 export default function Navbar() {
-//   const getTotalItems = useCartStore(state => state.getTotalItems)
-//   const totalItems = getTotalItems()
+  const {getTotalItems} = useCartStore()
+  const totalItems = getTotalItems()
 
   return (
     <nav className="bg-white shadow-lg border-b sticky top-0 z-10">
@@ -41,11 +41,11 @@ export default function Navbar() {
               >
                 <ShoppingCart className="h-4 w-4" />
                 <span>Cart</span>
-                {/* {totalItems > 0 && (
-                  <span className="absolute -top-1 -right-1 bg-blue-600 text-white rounded-full text-xs w-5 h-5 flex items-center justify-center">
+                {totalItems > 0 && (
+                  <span className="absolute -top-1 -right-1 bg-blue-900 text-white rounded-full text-xs w-5 h-5 flex items-center justify-center">
                     {totalItems}
                   </span>
-                )} */}
+                )}
               </Link>
             </div>
           </div>
@@ -61,11 +61,11 @@ export default function Navbar() {
               </Link>
               <Link href="/cart" className="relative text-gray-700 hover:text-blue-900">
                 <ShoppingCart className="h-5 w-5" />
-                {/* {totalItems > 0 && (
-                  <span className="absolute -top-2 -right-2 bg-blue-600 text-white rounded-full text-xs w-4 h-4 flex items-center justify-center">
+                {totalItems > 0 && (
+                  <span className="absolute -top-2 -right-2 bg-blue-900 text-white rounded-full text-xs w-5 h-4 flex items-center justify-center">
                     {totalItems}
                   </span>
-                )} */}
+                )}
               </Link>
             </div>
           </div>

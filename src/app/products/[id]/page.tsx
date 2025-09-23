@@ -1,22 +1,24 @@
 "use client";
 
-import { useProductStore } from "@/stores";
-import { ArrowLeft, Heart, Link, Star, Share } from "lucide-react";
+import SingleProductSkeleton from "@/components/singleProductSkeleton";
+import { useCartStore, useProductStore } from "@/stores";
+import { ArrowLeft, Star, ShoppingBasket } from "lucide-react";
 import Image from "next/image";
 import { useParams } from "next/navigation";
 import { useEffect } from "react";
+import Link from "next/link";
 
 const SingleProduct = () => {
-    const {singleProduct, getSingleProduct} = useProductStore()
-     const params = useParams();
+  const { singleProduct, getSingleProduct, loading } = useProductStore();
+  const { addToCart } = useCartStore();
+  const params = useParams();
   const id = Number(params?.id);
 
   useEffect(() => {
     if (id) getSingleProduct(id);
   }, [id]);
 
-  if (!singleProduct) return <p>Loading product...</p>;
-
+  if (!singleProduct || loading) return <SingleProductSkeleton />;
 
   const formatPrice = (price: number) => {
     return new Intl.NumberFormat("en-US", {
@@ -29,7 +31,6 @@ const SingleProduct = () => {
   return (
     <div className="min-h-screen bg-gray-50 py-8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-       
         <nav className="mb-8">
           <Link
             href="/products"
@@ -42,7 +43,6 @@ const SingleProduct = () => {
 
         <div className="bg-white rounded-lg shadow-sm border overflow-hidden">
           <div className="grid lg:grid-cols-2 gap-8 p-8">
-            
             <div className="space-y-4">
               <div className="relative aspect-square bg-gray-100 rounded-lg overflow-hidden">
                 <Image
@@ -54,23 +54,17 @@ const SingleProduct = () => {
                   priority
                   sizes="(max-width: 1024px) 100vw, 50vw"
                 />
-                {singleProduct.rating.rate >= 4.5 && (
-                  <div className="absolute top-4 left-4 bg-yellow-400 text-yellow-900 px-3 py-1 rounded-full text-sm font-semibold">
-                    Bestseller
-                  </div>
-                )}
               </div>
             </div>
 
-         
             <div className="space-y-6">
               <div>
                 <div className="mb-2">
                   <span className="text-sm font-medium text-blue-600 uppercase tracking-wide">
-                    {singleProduct.category.replace(/'/g, "")}
+                    {singleProduct.category}
                   </span>
                 </div>
-                <h1 className="text-3xl font-bold text-gray-900 mb-4">
+                <h1 className="text-xl lg:text-3xl font-bold text-gray-900 mb-4">
                   {singleProduct.title}
                 </h1>
 
@@ -99,7 +93,7 @@ const SingleProduct = () => {
                 </div>
 
                 <div className="mb-6">
-                  <span className="text-4xl font-bold text-gray-900">
+                  <span className="text-xl lg:text-3xl font-bold text-gray-900">
                     {formatPrice(singleProduct.price)}
                   </span>
                 </div>
@@ -119,13 +113,12 @@ const SingleProduct = () => {
                 {/* <AddToCartButton product={product} /> */}
 
                 <div className="flex space-x-4">
-                  <button className="flex items-center justify-center flex-1 border-2 border-gray-300 text-gray-700 hover:border-gray-400 font-medium py-3 px-4 rounded-lg transition-colors">
-                    <Heart className="h-5 w-5 mr-2" />
-                    Add to Wishlist
-                  </button>
-                  <button className="flex items-center justify-center flex-1 border-2 border-gray-300 text-gray-700 hover:border-gray-400 font-medium py-3 px-4 rounded-lg transition-colors">
-                    <Share className="h-5 w-5 mr-2" />
-                    Share
+                  <button
+                    onClick={() => addToCart(singleProduct)}
+                    className="flex items-center justify-center flex-1 border-2 border-gray-300 text-gray-700 hover:bg-blue-950 hover:text-gray-100 cursor-pointer font-medium py-3 px-4 rounded-lg transition-colors"
+                  >
+                    <ShoppingBasket className="h-5 w-5 mr-2" />
+                    Add to Cart
                   </button>
                 </div>
               </div>
@@ -155,18 +148,6 @@ const SingleProduct = () => {
                 </ul>
               </div>
             </div>
-          </div>
-        </div>
-
-        {/* Related Products Section (placeholder) */}
-        <div className="mt-16">
-          <h2 className="text-2xl font-bold text-gray-900 mb-8">
-            Related Products
-          </h2>
-          <div className="bg-white rounded-lg shadow-sm border p-8 text-center">
-            <p className="text-gray-600">
-              Related products feature coming soon...
-            </p>
           </div>
         </div>
       </div>
