@@ -11,12 +11,17 @@ interface ProductCardsType {
 }
 
 const ProductCards = ({ products }: ProductCardsType) => {
-  const { addToCart, items } = useCartStore();
+  const { addToCart } = useCartStore();
   const [isAdded, setIsAdded] = useState<boolean>(false);
 
   const handleAddToCart = (product: Product) => {
     addToCart(product);
+    setIsAdded(true);
   };
+
+  setTimeout(() => {
+    setIsAdded(false);
+  }, 3000);
 
   const formatPrice = (price: number) => {
     return new Intl.NumberFormat("en-US", {
@@ -27,6 +32,11 @@ const ProductCards = ({ products }: ProductCardsType) => {
 
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+      {isAdded && (
+        <p className="fixed top-0 left-0 z-10 w-full bg-green-600 text-gray-100 py-3 text-center">
+          Added to cart!
+        </p>
+      )}
       {products.map((product) => {
         const src = product.image;
         return (
